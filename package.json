@@ -1,0 +1,49 @@
+{
+  "name": "servicenow-ai-assistant",
+  "version": "1.0.0",
+  "description": "Professional AI-powered ServiceNow incident management system with intelligent analytics and team-based dashboards",
+  "main": "backend/api.py",
+  "scripts": {
+    "start": "python backend/api.py",
+    "dev": "python backend/api.py",
+    "frontend": "cd frontend && npm run dev",
+    "install-deps": "pip install -r requirements.txt && cd frontend && npm install",
+    "setup": "pip install -r requirements.txt",
+    "test": "python -m pytest tests/",
+    "lint": "flake8 backend/ src/",
+    "format": "black backend/ src/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/servicenow-ai-assistant.git"
+  },
+  "keywords": [
+    "servicenow",
+    "ai",
+    "incident-management",
+    "dashboard",
+    "analytics",
+    "llm",
+    "ollama",
+    "flask",
+    "react"
+  ],
+  "author": "ServiceNow AI Assistant Team",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-username/servicenow-ai-assistant/issues"
+  },
+  "homepage": "https://github.com/your-username/servicenow-ai-assistant#readme",
+  "engines": {
+    "node": ">=16.0.0",
+    "python": ">=3.8.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "directories": {
+    "backend": "backend",
+    "frontend": "frontend",
+    "src": "src",
+    "docs": "docs"
+  }
+}

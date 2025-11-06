@@ -1,0 +1,51 @@
+# ServiceNow AI Assistant - Python Dependencies
+
+# Core Web Framework
+Flask==3.0.0
+Flask-CORS==4.0.0
+
+# HTTP Requests and API Integration
+requests==2.31.0
+urllib3==2.1.0
+
+# AI and Machine Learning
+langchain==0.1.0
+langchain-community==0.0.10
+langchain-chroma==0.1.0
+sentence-transformers==2.2.2
+transformers==4.36.0
+torch==2.1.0
+
+# Vector Database and Embeddings
+chromadb==0.4.18
+huggingface-hub==0.19.4
+
+# Document Processing
+pypdf==3.17.0
+python-docx==1.1.0
+docx2txt==0.8
+
+# AI Provider Integrations
+ollama==0.1.7
+openai==1.3.0
+anthropic==0.7.0
+google-generativeai==0.3.0
+
+# Data Processing and Utilities
+numpy==1.24.3
+pandas==2.1.4
+python-dateutil==2.8.2
+
+# Environment and Configuration
+python-dotenv==1.0.0
+
+# Development and Testing (Optional)
+pytest==7.4.3
+pytest-flask==1.3.0
+black==23.11.0
+flake8==6.1.0
+
+# Additional Utilities
+colorama==0.4.6
+tqdm==4.66.1
+pyyaml==6.0.1

@@ -1,0 +1,314 @@
+# ==========================================
+# ServiceNow AI Assistant - Master Configuration
+# ==========================================
+# Copy this file to config.py and update with your settings
+# This single file controls all application behavior
+
+import os
+
+# ==========================================
+# 🔗 ServiceNow Instance Configuration
+# ==========================================
+
+# Your ServiceNow instance URL (without trailing slash)
+# Examples: 
+# - Developer: "https://dev12345.service-now.com"
+# - Production: "https://yourcompany.service-now.com"
+SERVICENOW_INSTANCE = "https://your-instance.service-now.com"
+
+# ServiceNow credentials (use service account for production)
+SERVICENOW_USER = "your-username"
+SERVICENOW_PASSWORD = "your-password"
+
+# ServiceNow API settings
+SERVICENOW_TIMEOUT = 30  # Request timeout in seconds
+SERVICENOW_VERIFY_SSL = True  # Set to False for self-signed certificates
+SERVICENOW_MAX_RETRIES = 3  # Number of retry attempts for failed requests
+
+# ==========================================
+# 🤖 AI Model Configuration  
+# ==========================================
+
+# Ollama model selection
+# Fast models (1-2GB RAM):     llama3.2:1b, phi3:mini
+# Balanced models (4-6GB RAM): llama3.2:3b, mistral:7b
+# Powerful models (8-16GB RAM): llama3.1:8b, llama3.1:70b
+OLLAMA_MODEL = "llama3.2:1b"
+
+# Ollama server configuration
+OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_TIMEOUT = 60  # AI response timeout in seconds
+OLLAMA_TEMPERATURE = 0.7  # Creativity level (0.0-1.0)
+OLLAMA_MAX_TOKENS = 2000  # Maximum response length
+
+# Alternative AI models (for fallback)
+FALLBACK_MODELS = ["llama3.2:3b", "mistral:7b", "phi3:mini"]
+
+# ==========================================
+# 📊 Dashboard & UI Configuration
+# ==========================================
+
+# Default dashboard settings
+DEFAULT_INCIDENT_LIMIT = 50  # Number of incidents to load
+DEFAULT_VIEW_MODE = "teams"  # Options: "teams", "cards", "table"
+REFRESH_INTERVAL = 30  # Auto-refresh interval in seconds (0 = disabled)
+
+# Team display settings
+CLEAN_TEAM_NAMES = True  # Remove prefixes/suffixes from team names
+SHOW_EMPTY_TEAMS = False  # Display teams with 0 incidents
+TEAM_SORT_BY = "total"  # Options: "total", "critical", "open", "name"
+
+# UI customization
+THEME_PRIMARY_COLOR = "#3B82F6"  # Primary blue color
+THEME_ACCENT_COLOR = "#8B5CF6"   # Purple accent color
+SHOW_ADVANCED_FILTERS = True     # Display all filter options
+ENABLE_DARK_MODE = True          # Dark theme (recommended)
+
+# ==========================================
+# 🔍 Search & Analytics Configuration
+# ==========================================
+
+# Vector search settings
+RETRIEVAL_K = 3  # Number of similar documents to retrieve
+SIMILARITY_THRESHOLD = 0.7  # Minimum similarity score (0.0-1.0)
+ENABLE_SEMANTIC_SEARCH = True  # Use AI-powered search
+
+# Analytics settings
+ANALYTICS_CACHE_DURATION = 300  # Cache analytics for 5 minutes
+ENABLE_PREDICTIVE_ANALYTICS = True  # AI-powered insights
+TREND_ANALYSIS_DAYS = 30  # Days of data for trend analysis
+
+# Search performance
+MAX_SEARCH_RESULTS = 100  # Maximum search results to return
+SEARCH_TIMEOUT = 10  # Search timeout in seconds
+
+# ==========================================
+# 📁 File & Document Configuration
+# ==========================================
+
+# SOP upload settings
+ALLOWED_EXTENSIONS = {'pdf', 'docx', 'txt', 'md'}  # Supported file types
+MAX_FILE_SIZE = 16 * 1024 * 1024  # 16MB maximum file size
+SOP_UPLOAD_DIR = "sops"  # Directory for uploaded SOPs
+ENABLE_FILE_VALIDATION = True  # Validate file content
+
+# Document processing
+CHUNK_SIZE = 1000  # Text chunk size for AI processing
+CHUNK_OVERLAP = 200  # Overlap between chunks
+AUTO_EXTRACT_METADATA = True  # Extract file metadata
+ENABLE_OCR = False  # OCR for scanned documents (requires tesseract)
+
+# ==========================================
+# 🗄️ Database & Storage Configuration
+# ==========================================
+
+# ChromaDB vector database
+CHROMA_PERSIST_DIR = "chroma_db"  # Vector database directory
+CHROMA_COLLECTION_NAME = "servicenow_sops"  # Collection name
+ENABLE_CHROMA_PERSISTENCE = True  # Save embeddings to disk
+
+# Conversation logging
+ENABLE_CONVERSATION_LOGS = True  # Save AI conversations
+CONVERSATION_LOG_DIR = "conversation_logs"  # Log directory
+LOG_RETENTION_DAYS = 30  # Keep logs for 30 days
+
+# Application logs
+LOG_LEVEL = "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+LOG_FILE = "logs/app.log"  # Log file path
+MAX_LOG_SIZE = 10 * 1024 * 1024  # 10MB max log file size
+LOG_BACKUP_COUNT = 5  # Number of backup log files
+
+# ==========================================
+# 🌐 Server & Network Configuration
+# ==========================================
+
+# Flask server settings
+FLASK_HOST = "127.0.0.1"  # Server host (0.0.0.0 for external access)
+FLASK_PORT = 5000  # Server port
+DEBUG = True  # Debug mode (set False in production)
+FLASK_SECRET_KEY = "your-secret-key-change-this"  # Session security
+
+# CORS settings (for frontend integration)
+CORS_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
+CORS_METHODS = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+CORS_HEADERS = ["Content-Type", "Authorization"]
+
+# Rate limiting (requests per minute)
+RATE_LIMIT_ENABLED = True
+RATE_LIMIT_DEFAULT = 100  # General API calls
+RATE_LIMIT_AI = 20  # AI chat requests
+RATE_LIMIT_UPLOAD = 10  # File uploads
+
+# ==========================================
+# 🔐 Security Configuration
+# ==========================================
+
+# Authentication settings
+ENABLE_AUTH = False  # Enable user authentication (future feature)
+SESSION_TIMEOUT = 3600  # Session timeout in seconds (1 hour)
+REQUIRE_HTTPS = False  # Force HTTPS in production
+
+# API security
+ENABLE_API_KEY = False  # Require API key for requests
+API_KEY = "your-api-key-here"  # API key (if enabled)
+ALLOWED_IPS = []  # Whitelist IPs (empty = allow all)
+
+# Data protection
+MASK_SENSITIVE_DATA = True  # Hide passwords in logs
+ENABLE_AUDIT_LOG = True  # Log all user actions
+SANITIZE_INPUTS = True  # Clean user inputs
+
+# ==========================================
+# 🚀 Performance & Optimization
+# ==========================================
+
+# Caching settings
+ENABLE_CACHING = True  # Enable response caching
+CACHE_TIMEOUT = 300  # Cache timeout in seconds (5 minutes)
+CACHE_TYPE = "simple"  # Cache type: simple, redis, memcached
+
+# Connection pooling
+SERVICENOW_POOL_SIZE = 10  # Connection pool size
+SERVICENOW_POOL_TIMEOUT = 30  # Pool timeout in seconds
+
+# Background processing
+ENABLE_BACKGROUND_TASKS = True  # Process tasks in background
+MAX_WORKER_THREADS = 4  # Number of background workers
+
+# ==========================================
+# 🔧 Feature Toggles
+# ==========================================
+
+# Enable/disable features
+FEATURES = {
+    "dashboard": True,           # Professional dashboard
+    "incident_analysis": True,   # Detailed incident view
+    "ai_chat": True,            # AI chat functionality
+    "sop_upload": True,         # SOP document upload
+    "advanced_analytics": True,  # Analytics page
+    "team_filtering": True,     # Team-based filtering
+    "priority_actions": True,   # Incident priority changes
+    "assignment_actions": True, # Incident assignments
+    "notes_feature": True,      # Add notes to incidents
+    "kb_search": True,          # Knowledge base search
+    "related_search": True,     # Related content search
+    "export_data": False,       # Data export (future)
+    "mobile_view": True,        # Mobile-responsive design
+    "real_time_updates": False, # Real-time notifications (future)
+}
+
+# ==========================================
+# 🌍 Internationalization (Future)
+# ==========================================
+
+# Language settings
+DEFAULT_LANGUAGE = "en"  # Default language code
+SUPPORTED_LANGUAGES = ["en", "es", "fr", "de"]  # Supported languages
+TIMEZONE = "UTC"  # Default timezone
+
+# ==========================================
+# 📧 Notifications (Future Feature)
+# ==========================================
+
+# Email settings (for future notifications)
+SMTP_SERVER = "smtp.gmail.com"
+SMTP_PORT = 587
+SMTP_USERNAME = "your-email@company.com"
+SMTP_PASSWORD = "your-app-password"
+ENABLE_EMAIL_NOTIFICATIONS = False
+
+# ==========================================
+# 🧪 Development & Testing
+# ==========================================
+
+# Development settings
+ENABLE_PROFILING = False  # Performance profiling
+MOCK_SERVICENOW = False  # Use mock data for testing
+ENABLE_DEBUG_TOOLBAR = False  # Flask debug toolbar
+SIMULATE_SLOW_RESPONSES = False  # Add artificial delays
+
+# Testing configuration
+TEST_MODE = False  # Enable test mode
+TEST_DATA_DIR = "test_data"  # Test data directory
+ENABLE_TEST_ENDPOINTS = False  # Expose test endpoints
+
+# ==========================================
+# 📱 Integration Settings
+# ==========================================
+
+# External integrations (future features)
+SLACK_WEBHOOK_URL = ""  # Slack notifications
+TEAMS_WEBHOOK_URL = ""  # Microsoft Teams notifications
+JIRA_INTEGRATION = False  # JIRA ticket integration
+SPLUNK_INTEGRATION = False  # Splunk log integration
+
+# ==========================================
+# 💾 Backup & Recovery
+# ==========================================
+
+# Backup settings
+ENABLE_AUTO_BACKUP = False  # Automatic backups
+BACKUP_INTERVAL = 86400  # Backup interval in seconds (24 hours)
+BACKUP_RETENTION = 7  # Keep backups for 7 days
+BACKUP_DIR = "backups"  # Backup directory
+
+# ==========================================
+# 🎯 Custom Business Logic
+# ==========================================
+
+# Priority mappings (customize for your organization)
+PRIORITY_MAPPING = {
+    "1": {"label": "Critical", "color": "red", "sla_hours": 4},
+    "2": {"label": "High", "color": "orange", "sla_hours": 8},
+    "3": {"label": "Medium", "color": "yellow", "sla_hours": 24},
+    "4": {"label": "Low", "color": "green", "sla_hours": 72},
+}
+
+# State mappings
+STATE_MAPPING = {
+    "New": {"color": "blue", "active": True},
+    "In Progress": {"color": "orange", "active": True},
+    "Resolved": {"color": "green", "active": False},
+    "Closed": {"color": "gray", "active": False},
+}
+
+# Custom team configurations
+TEAM_CONFIGS = {
+    "Network Team": {"escalation_email": "network@company.com", "sla_multiplier": 1.0},
+    "Security Team": {"escalation_email": "security@company.com", "sla_multiplier": 0.5},
+    "Database Team": {"escalation_email": "dba@company.com", "sla_multiplier": 1.2},
+}
+
+# ==========================================
+# 🔄 Auto-Configuration (Do Not Edit)
+# ==========================================
+
+# Automatically create directories
+for directory in [SOP_UPLOAD_DIR, CONVERSATION_LOG_DIR, "logs", CHROMA_PERSIST_DIR]:
+    os.makedirs(directory, exist_ok=True)
+
+# Validate configuration
+if not SERVICENOW_INSTANCE.startswith("https://"):
+    raise ValueError("SERVICENOW_INSTANCE must start with https://")
+
+if OLLAMA_MODEL not in ["llama3.2:1b", "llama3.2:3b", "llama3.1:8b", "mistral:7b", "phi3:mini"]:
+    print(f"Warning: {OLLAMA_MODEL} is not a recommended model")
+
+# ==========================================
+# 📋 Configuration Summary
+# ==========================================
+
+def print_config_summary():
+    """Print a summary of current configuration"""
+    print("=" * 50)
+    print("ServiceNow AI Assistant Configuration")
+    print("=" * 50)
+    print(f"ServiceNow Instance: {SERVICENOW_INSTANCE}")
+    print(f"AI Model: {OLLAMA_MODEL}")
+    print(f"Server: {FLASK_HOST}:{FLASK_PORT}")
+    print(f"Debug Mode: {DEBUG}")
+    print(f"Features Enabled: {sum(FEATURES.values())}/{len(FEATURES)}")
+    print("=" * 50)
+
+# Uncomment to see config summary on startup
+# print_config_summary()
